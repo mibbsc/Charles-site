@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cloud and network engineering portfolio: planned hybrid AWS infrastructure and a tested macOS Network Health Monitor.">
+  <meta name="description" content="Cloud and network engineering portfolio: implemented hybrid cloud disaster recovery lab, planned physical infrastructure and tested network monitoring.">
   <title>Projects | Charles Mibbs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,6 +15,31 @@
     <div class="eyebrow"><span class="status-dot"></span> ENGINEERING PORTFOLIO / PROJECT 01</div>
     <h1 class="page-title">Built with <span class="gradient-text">intention.</span></h1>
     <p class="page-lede">An evidence-based record of my journey from network architecture to working hybrid cloud infrastructure. I'm documenting both planned infrastructure and implemented projects, with evidence from real tests.</p>
+    <section class="roadmap-section" id="hybrid-cloud-disaster-recovery" aria-labelledby="hybrid-cloud-title">
+      <div class="section-heading"><div><p class="mono section-label">FEATURED / IMPLEMENTED PROJECT · DECEMBER 2026</p><h2 id="hybrid-cloud-title">Secure Hybrid Cloud Infrastructure <span class="gradient-text">&amp; Automated Disaster Recovery.</span></h2></div></div>
+      <p class="roadmap-lede">A hands-on hybrid cloud lab integrating segmented Linux networks, encrypted connectivity and automated offsite backups to AWS. Functional proof of concept.</p>
+      <div class="phase-grid">
+        <article class="phase-card"><span class="mono phase-id">2 / 2</span><h3>Archive recovery tests passed</h3><p>Both workload archives retrieved, validated and extracted from S3 without overwriting live data.</p><span class="phase-state">VERIFIED</span></article>
+        <article class="phase-card"><span class="mono phase-id">SHA-256</span><h3>Integrity verification</h3><p>Staged test-file integrity verified before cleanup.</p><span class="phase-state">VERIFIED</span></article>
+        <article class="phase-card"><span class="mono phase-id">4</span><h3>Internal network segments</h3><p>Separate storage, management and reserved service networks configured.</p><span class="phase-state">CONFIGURED</span></article>
+      </div>
+      <div class="hybrid-visual" role="img" aria-label="Storage virtual machines connect through a Linux firewall and WireGuard VPN to AWS EC2, then Amazon S3.">
+        <div class="hybrid-grid-lines"></div><span class="hybrid-visual-kicker mono">SYSTEM DESIGN / IMPLEMENTED LAB</span>
+        <div class="hybrid-topology"><div class="hybrid-node"><strong>STORAGE VMs</strong><small>Ubuntu · SMB3</small></div><span class="hybrid-connector"></span><div class="hybrid-node"><strong>LINUX FIREWALL</strong><small>nftables · WireGuard</small></div><span class="hybrid-connector"></span><div class="hybrid-node hybrid-node-cloud"><strong>AWS EC2</strong><small>Bounded staging</small></div><span class="hybrid-connector"></span><div class="hybrid-node hybrid-node-cloud"><strong>AMAZON S3</strong><small>Offsite archives</small></div></div>
+      </div>
+      <h3>Engineering decisions</h3>
+      <div class="phase-grid">
+        <article class="phase-card"><h3>Network security</h3><p>Default-deny forwarding, restricted SSH, separate SMB identities and encrypted WireGuard connectivity.</p></article>
+        <article class="phase-card"><h3>Cloud automation</h3><p>Timestamped archives, SFTP handoff, scoped IAM role, SHA-256 checks and verified staging cleanup.</p></article>
+        <article class="phase-card"><h3>Cost control</h3><p>Small EC2 relay, no NAT gateway, bounded staging and $65 monthly budget alerts.</p></article>
+      </div>
+      <h3>Troubleshooting in practice</h3><p class="roadmap-lede">Diagnosed an SSH key-exchange stall using verbose logs, investigated tunnel MTU and reduced it to 1280. Later transfers succeeded; MTU remains a likely rather than conclusively proven cause. Resolved key mismatches, SMB credential conflicts and SSH configuration errors.</p>
+      <h3>Results &amp; next steps</h3><p class="roadmap-lede">Unattended schedules, lifecycle application, full isolation testing and production-scale backups require further verification. AI-assisted scripts and troubleshooting guidance; hands-on execution and observed test validation by the project operator. The physical Cat6/Proxmox project below remains a separate planned deployment.</p>
+      <div class="tag-row"><span class="tag">AWS</span><span class="tag">Linux</span><span class="tag">Networking</span><span class="tag">WireGuard</span><span class="tag">Disaster recovery</span></div>
+      <p><a class="button button-primary" href="https://github.com/mibbsc/Charles-site/tree/main/docs/hybrid-cloud-disaster-recovery">View technical documentation <span>↗</span></a></p>
+      <p><a class="project-link" href="https://app.notion.com/p/42bcf3881a8681f59021f5864a0f425e?pvs=204">Read the Notion case study <span>↗</span></a></p>
+    </section>
+
     <div class="portfolio-toolbar"><span class="mono">FEATURED PROJECT / 001</span><span class="project-stage"><span aria-hidden="true">●</span> ARCHITECTURE &amp; PLANNING</span></div>
 
     <section class="hybrid-feature" id="project-overview" aria-labelledby="hybrid-title">
